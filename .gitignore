@@ -28,3 +28,10 @@ react-klinik-hewan/.env.production
 Thumbs.db
 kata2.txt
 CONTEXT_FOR_AI.md
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example

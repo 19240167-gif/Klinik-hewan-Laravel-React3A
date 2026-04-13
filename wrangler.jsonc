@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "klinik-hewan-laravel-react3a",
+  "compatibility_date": "2026-04-13",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "react-klinik-hewan"
+  },
+  "compatibility_flags": [
+    "nodejs_compat"
+  ]
+}
