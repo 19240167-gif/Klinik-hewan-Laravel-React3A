@@ -5,6 +5,7 @@ import api from '../services/api'
 function Login() {
   const navigate = useNavigate()
   const [form, setForm] = useState({ email: '', password: '' })
+  const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
@@ -34,16 +35,35 @@ function Login() {
   }
 
   return (
-    <div className="login-page d-flex align-items-center" style={{ minHeight: '100vh', background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' }}>
+    <div className="login-page d-flex align-items-center">
+      <div className="login-bg-shape shape-a"></div>
+      <div className="login-bg-shape shape-b"></div>
       <div className="container">
-        <div className="row justify-content-center">
-          <div className="col-md-5">
-            <div className="card login-card" style={{ boxShadow: '0 10px 40px rgba(0,0,0,0.2)', borderRadius: '15px' }}>
-              <div className="card-body p-5">
+        <div className="row justify-content-center align-items-center g-4 g-lg-5">
+          <div className="col-lg-5 d-none d-lg-block">
+            <div className="login-intro">
+              <p className="login-intro-kicker mb-2">Sistem Klinik Hewan</p>
+              <h1 className="mb-3">Kelola pendaftaran, pemeriksaan, dan pembayaran dalam satu panel.</h1>
+              <p className="mb-4">
+                Antarmuka ini dirancang untuk admin, pegawai, dan dokter agar alur operasional klinik tetap cepat dan rapi.
+              </p>
+              <ul className="login-feature-list">
+                <li><i className="bi bi-check2-circle"></i> Kontrol akses berbasis role</li>
+                <li><i className="bi bi-check2-circle"></i> Monitoring data pasien hewan real-time</li>
+                <li><i className="bi bi-check2-circle"></i> Integrasi pembayaran dengan detail obat</li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="col-lg-5 col-md-8">
+            <div className="card login-card">
+              <div className="card-body p-4 p-lg-5">
                 <div className="text-center mb-4">
-                  <i className="bi bi-heart-pulse fs-1 text-primary"></i>
-                  <h3 className="mt-2">Klinik Hewan</h3>
-                  <p className="text-muted">Silakan login untuk melanjutkan</p>
+                  <div className="login-logo mb-3">
+                    <i className="bi bi-heart-pulse"></i>
+                  </div>
+                  <h3 className="mt-2 mb-1">Klinik Hewan</h3>
+                  <p className="text-muted mb-0">Masuk untuk melanjutkan ke dashboard</p>
                 </div>
 
                 {error && (
@@ -74,13 +94,21 @@ function Login() {
                     <div className="input-group">
                       <span className="input-group-text"><i className="bi bi-lock"></i></span>
                       <input
-                        type="password"
+                        type={showPassword ? 'text' : 'password'}
                         className="form-control"
                         placeholder="Password"
                         value={form.password}
                         onChange={e => setForm({ ...form, password: e.target.value })}
                         required
                       />
+                      <button
+                        className="btn btn-outline-secondary"
+                        type="button"
+                        onClick={() => setShowPassword(prev => !prev)}
+                        aria-label={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
+                      >
+                        <i className={`bi ${showPassword ? 'bi-eye-slash' : 'bi-eye'}`}></i>
+                      </button>
                     </div>
                   </div>
                   <button type="submit" className="btn btn-primary w-100 py-2" disabled={loading}>

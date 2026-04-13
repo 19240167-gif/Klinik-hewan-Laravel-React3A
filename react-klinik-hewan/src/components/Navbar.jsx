@@ -1,5 +1,16 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useState, useRef, useEffect } from 'react'
+import api from '../services/api'
+
+const NAV_ITEMS = [
+  { to: '/dashboard', icon: 'bi-speedometer2', label: 'Dashboard', roles: ['admin'] },
+  { to: '/pemilik-hewan', icon: 'bi-people', label: 'Pemilik Hewan', roles: ['admin', 'pegawai'] },
+  { to: '/hewan', icon: 'bi-award', label: 'Hewan', roles: ['admin', 'pegawai'] },
+  { to: '/pendaftaran', icon: 'bi-clipboard-plus', label: 'Pendaftaran', roles: ['admin', 'pegawai'] },
+  { to: '/pemeriksaan', icon: 'bi-clipboard2-pulse', label: 'Pemeriksaan', roles: ['admin', 'dokter'] },
+  { to: '/pembayaran', icon: 'bi-cash-stack', label: 'Pembayaran', roles: ['admin', 'pegawai'] },
+  { to: '/obat', icon: 'bi-capsule', label: 'Obat', roles: ['admin', 'pegawai', 'dokter'] },
+]
 
 function Navbar() {
   const navigate = useNavigate()
@@ -26,17 +37,34 @@ function Navbar() {
     setOpenDropdown(prev => prev === name ? null : name)
   }
 
-  function handleLogout() {
-    localStorage.removeItem('token')
-    localStorage.removeItem('user')
-    navigate('/login')
+  function closeMenus() {
+    setCollapsed(true)
+    setOpenDropdown(null)
+  }
+
+  async function handleLogout() {
+    try {
+      await api.post('/logout')
+    } catch {
+      // Ignore network/token errors and continue client-side logout.
+    } finally {
+      localStorage.removeItem('token')
+      localStorage.removeItem('user')
+      closeMenus()
+      navigate('/login', { replace: true })
+    }
   }
 
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-primary" ref={navRef}>
+    <nav className="navbar navbar-expand-lg app-navbar" ref={navRef}>
       <div className="container">
-        <Link className="navbar-brand" to="/">
-          <i className="bi bi-heart-pulse"></i> Klinik Hewan
+        <Link className="navbar-brand app-brand" to="/" onClick={closeMenus}>
+          <span className="app-brand-mark">
+            <i className="bi bi-heart-pulse"></i>
+          </span>
+          <span>
+            Klinik Hewan
+          </span>
         </Link>
         <button
           className="navbar-toggler"
@@ -46,41 +74,32 @@ function Navbar() {
           <span className="navbar-toggler-icon"></span>
         </button>
 
-        <div className={`collapse navbar-collapse ${collapsed ? '' : 'show'}`}>
+        <div className={`collapse navbar-collapse ${collapsed ? '' : 'show'} app-nav-collapse`}>
           <ul className="navbar-nav ms-auto">
-
-            {/* Dashboard - Admin only */}
-            {role === 'admin' && (
-              <li className="nav-item">
-                <NavLink className="nav-link" to="/dashboard">
-                  <i className="bi bi-speedometer2"></i> Dashboard
-                </NavLink>
-              </li>
-            )}
 
             {/* Manajemen dropdown - Admin only */}
             {role === 'admin' && (
-              <li className={`nav-item dropdown ${openDropdown === 'manajemen' ? 'show' : ''}`}>
-                <a
+              <li className={`nav-item dropdown ${openDropdown === 'manajemen' ? 'show' : ''} app-nav-dropdown`}>
+                <button
                   className="nav-link dropdown-toggle"
-                  href="#"
-                  onClick={(e) => { e.preventDefault(); toggleDropdown('manajemen') }}
+                  type="button"
+                  onClick={() => toggleDropdown('manajemen')}
                 >
                   <i className="bi bi-gear"></i> Manajemen
-                </a>
+                </button>
                 <ul className={`dropdown-menu ${openDropdown === 'manajemen' ? 'show' : ''}`}>
                   <li>
-                    <Link className="dropdown-item" to="/users" onClick={() => setOpenDropdown(null)}>
+                    <Link className="dropdown-item" to="/users" onClick={closeMenus}>
                       <i className="bi bi-people"></i> Users
                     </Link>
                   </li>
                   <li>
-                    <Link className="dropdown-item" to="/pegawai" onClick={() => setOpenDropdown(null)}>
+                    <Link className="dropdown-item" to="/pegawai" onClick={closeMenus}>
                       <i className="bi bi-person-badge"></i> Pegawai
                     </Link>
                   </li>
                   <li>
-                    <Link className="dropdown-item" to="/dokter-hewan" onClick={() => setOpenDropdown(null)}>
+                    <Link className="dropdown-item" to="/dokter-hewan" onClick={closeMenus}>
                       <i className="bi bi-heart-pulse"></i> Dokter Hewan
                     </Link>
                   </li>
@@ -88,69 +107,23 @@ function Navbar() {
               </li>
             )}
 
-            {/* Pemilik Hewan - Admin, Pegawai */}
-            {['admin', 'pegawai'].includes(role) && (
-              <li className="nav-item">
-                <NavLink className="nav-link" to="/pemilik-hewan">
-                  <i className="bi bi-people"></i> Pemilik Hewan
+            {NAV_ITEMS.filter(item => item.roles.includes(role)).map((item) => (
+              <li className="nav-item" key={item.to}>
+                <NavLink className="nav-link" to={item.to} onClick={closeMenus}>
+                  <i className={`bi ${item.icon}`}></i> {item.label}
                 </NavLink>
               </li>
-            )}
-
-            {/* Hewan - Admin, Pegawai */}
-            {['admin', 'pegawai'].includes(role) && (
-              <li className="nav-item">
-                <NavLink className="nav-link" to="/hewan">
-                  <i className="bi bi-award"></i> Hewan
-                </NavLink>
-              </li>
-            )}
-
-            {/* Pendaftaran - Admin, Pegawai */}
-            {['admin', 'pegawai'].includes(role) && (
-              <li className="nav-item">
-                <NavLink className="nav-link" to="/pendaftaran">
-                  <i className="bi bi-clipboard-plus"></i> Pendaftaran
-                </NavLink>
-              </li>
-            )}
-
-            {/* Pemeriksaan - Admin, Dokter */}
-            {['admin', 'dokter'].includes(role) && (
-              <li className="nav-item">
-                <NavLink className="nav-link" to="/pemeriksaan">
-                  <i className="bi bi-clipboard2-pulse"></i> Pemeriksaan
-                </NavLink>
-              </li>
-            )}
-
-            {/* Pembayaran - Admin, Pegawai */}
-            {['admin', 'pegawai'].includes(role) && (
-              <li className="nav-item">
-                <NavLink className="nav-link" to="/pembayaran">
-                  <i className="bi bi-cash-stack"></i> Pembayaran
-                </NavLink>
-              </li>
-            )}
-
-            {/* Obat - Admin, Pegawai, Dokter */}
-            {['admin', 'pegawai', 'dokter'].includes(role) && (
-              <li className="nav-item">
-                <NavLink className="nav-link" to="/obat">
-                  <i className="bi bi-capsule"></i> Obat
-                </NavLink>
-              </li>
-            )}
+            ))}
 
             {/* User dropdown */}
-            <li className={`nav-item dropdown ${openDropdown === 'user' ? 'show' : ''}`}>
-              <a
+            <li className={`nav-item dropdown ${openDropdown === 'user' ? 'show' : ''} app-nav-dropdown`}>
+              <button
                 className="nav-link dropdown-toggle"
-                href="#"
-                onClick={(e) => { e.preventDefault(); toggleDropdown('user') }}
+                type="button"
+                onClick={() => toggleDropdown('user')}
               >
                 <i className="bi bi-person-circle"></i> {user.name || 'User'}
-              </a>
+              </button>
               <ul className={`dropdown-menu dropdown-menu-end ${openDropdown === 'user' ? 'show' : ''}`}>
                 <li>
                   <span className="dropdown-item-text small">

@@ -4,13 +4,15 @@ import Footer from './Footer'
 
 function Layout() {
   return (
-    <>
+    <div className="app-shell">
       <Navbar />
-      <div className="container mt-4">
-        <Outlet />
-      </div>
+      <main className="app-main">
+        <div className="container py-4 py-lg-5">
+          <Outlet />
+        </div>
+      </main>
       <Footer />
-    </>
+    </div>
   )
 }
 

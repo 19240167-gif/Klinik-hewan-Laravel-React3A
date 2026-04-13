@@ -45,88 +45,79 @@ function Dashboard() {
   if (loading) return <Loading />
 
   const cards = [
-    { label: 'Pemilik Hewan', value: stats.pemilik, icon: 'bi-people', color: 'primary', link: '/pemilik-hewan' },
-    { label: 'Hewan', value: stats.hewan, icon: 'bi-award', color: 'success', link: '/hewan' },
-    { label: 'Pegawai', value: stats.pegawai, icon: 'bi-person-badge', color: 'secondary', link: '/pegawai' },
-    { label: 'Dokter Hewan', value: stats.dokter, icon: 'bi-heart-pulse', color: 'danger', link: '/dokter-hewan' },
-    { label: 'Pendaftaran', value: stats.pendaftaran, icon: 'bi-clipboard-plus', color: 'dark', link: '/pendaftaran' },
-    { label: 'Pemeriksaan', value: stats.pemeriksaan, icon: 'bi-clipboard2-pulse', color: 'info', link: '/pemeriksaan' },
-    { label: 'Pembayaran', value: stats.pembayaran, icon: 'bi-cash-stack', color: 'success', link: '/pembayaran' },
-    { label: 'Obat', value: stats.obat, icon: 'bi-capsule', color: 'warning', link: '/obat' },
-    { label: 'Users', value: stats.users, icon: 'bi-people', color: 'info', link: '/users' },
+    { label: 'Pemilik Hewan', value: stats.pemilik, icon: 'bi-people', accent: 'teal', link: '/pemilik-hewan' },
+    { label: 'Hewan', value: stats.hewan, icon: 'bi-award', accent: 'lime', link: '/hewan' },
+    { label: 'Pegawai', value: stats.pegawai, icon: 'bi-person-badge', accent: 'ocean', link: '/pegawai' },
+    { label: 'Dokter Hewan', value: stats.dokter, icon: 'bi-heart-pulse', accent: 'coral', link: '/dokter-hewan' },
+    { label: 'Pendaftaran', value: stats.pendaftaran, icon: 'bi-clipboard-plus', accent: 'amber', link: '/pendaftaran' },
+    { label: 'Pemeriksaan', value: stats.pemeriksaan, icon: 'bi-clipboard2-pulse', accent: 'violet', link: '/pemeriksaan' },
+    { label: 'Pembayaran', value: stats.pembayaran, icon: 'bi-cash-stack', accent: 'indigo', link: '/pembayaran' },
+    { label: 'Obat', value: stats.obat, icon: 'bi-capsule', accent: 'mint', link: '/obat' },
+    { label: 'Users', value: stats.users, icon: 'bi-person-lines-fill', accent: 'steel', link: '/users' },
   ]
 
   return (
-    <>
-      <div className="row mb-4">
-        <div className="col">
-          <h2><i className="bi bi-speedometer2"></i> Dashboard Admin</h2>
-          <p className="text-muted">Selamat datang, {user.name || 'Admin'}</p>
-        </div>
+    <div className="dashboard-page">
+      <div className="dashboard-hero mb-4 mb-lg-5">
+        <p className="dashboard-hero-kicker mb-1">Panel Operasional</p>
+        <h2 className="mb-2"><i className="bi bi-speedometer2 me-2"></i>Dashboard Admin</h2>
+        <p className="mb-0">
+          Selamat datang, <strong>{user.name || 'Admin'}</strong>. Ringkasan data klinik ditampilkan real-time dari sistem backend.
+        </p>
       </div>
 
-      <div className="row g-3">
+      <div className="row g-3 g-lg-4">
         {cards.map((card) => (
-          <div className="col-md-3" key={card.label}>
-            <div className={`card text-white bg-${card.color}`}>
-              <div className="card-body">
-                <div className="d-flex justify-content-between align-items-center">
-                  <div>
-                    <h6 className="card-title">{card.label}</h6>
-                    <h2 className="mb-0">{card.value}</h2>
-                  </div>
-                  <i className={`bi ${card.icon} fs-1 opacity-50`}></i>
-                </div>
+          <div className="col-sm-6 col-xl-4" key={card.label}>
+            <div className={`dashboard-card accent-${card.accent}`}>
+              <div className="dashboard-card-head">
+                <p className="dashboard-card-label mb-1">{card.label}</p>
+                <h3 className="dashboard-card-value mb-0">{card.value}</h3>
               </div>
-              <div className={`card-footer bg-${card.color} bg-opacity-75`}>
-                <Link to={card.link} className="text-white text-decoration-none small">
-                  Lihat Detail <i className="bi bi-arrow-right"></i>
-                </Link>
+
+              <div className="dashboard-card-icon">
+                <i className={`bi ${card.icon}`}></i>
               </div>
+
+              <Link to={card.link} className="dashboard-card-link">
+                Buka Data <i className="bi bi-arrow-up-right"></i>
+              </Link>
             </div>
           </div>
         ))}
       </div>
 
-      <div className="row mt-4">
-        <div className="col-md-8">
-          <div className="card">
-            <div className="card-header">
-              <h5 className="mb-0"><i className="bi bi-info-circle"></i> Informasi</h5>
-            </div>
-            <div className="card-body">
-              <p className="text-muted mb-0">
-                Sistem informasi manajemen klinik hewan. Gunakan menu navigasi di atas untuk mengelola data.
-              </p>
-            </div>
+      <div className="row mt-4 mt-lg-5 g-3 g-lg-4">
+        <div className="col-lg-8">
+          <div className="dashboard-panel">
+            <h5 className="mb-3"><i className="bi bi-info-circle me-2"></i>Informasi Sistem</h5>
+            <p className="text-muted mb-0">
+              Gunakan menu navigasi untuk mengelola data pemilik, hewan, pendaftaran, pemeriksaan, hingga pembayaran.
+              Semua modul telah dikunci sesuai role agar proses kerja admin, pegawai, dan dokter tetap aman.
+            </p>
           </div>
         </div>
-
-        <div className="col-md-4">
-          <div className="card">
-            <div className="card-header">
-              <h5 className="mb-0"><i className="bi bi-lightning"></i> Quick Actions</h5>
-            </div>
-            <div className="card-body">
-              <div className="d-grid gap-2">
-                <Link to="/pendaftaran" className="btn btn-outline-dark">
-                  <i className="bi bi-plus-circle"></i> Tambah Pendaftaran
-                </Link>
-                <Link to="/pemilik-hewan" className="btn btn-outline-primary">
-                  <i className="bi bi-plus-circle"></i> Tambah Pemilik Hewan
-                </Link>
-                <Link to="/hewan" className="btn btn-outline-success">
-                  <i className="bi bi-plus-circle"></i> Tambah Hewan
-                </Link>
-                <Link to="/obat" className="btn btn-outline-warning">
-                  <i className="bi bi-plus-circle"></i> Tambah Obat
-                </Link>
-              </div>
+        <div className="col-lg-4">
+          <div className="dashboard-panel">
+            <h5 className="mb-3"><i className="bi bi-lightning-charge me-2"></i>Quick Actions</h5>
+            <div className="d-grid gap-2">
+              <Link to="/pendaftaran" className="btn btn-outline-dark">
+                <i className="bi bi-plus-circle me-1"></i> Tambah Pendaftaran
+              </Link>
+              <Link to="/pemilik-hewan" className="btn btn-outline-primary">
+                <i className="bi bi-plus-circle me-1"></i> Tambah Pemilik
+              </Link>
+              <Link to="/hewan" className="btn btn-outline-success">
+                <i className="bi bi-plus-circle me-1"></i> Tambah Hewan
+              </Link>
+              <Link to="/obat" className="btn btn-outline-warning">
+                <i className="bi bi-plus-circle me-1"></i> Tambah Obat
+              </Link>
             </div>
           </div>
         </div>
       </div>
-    </>
+    </div>
   )
 }
 

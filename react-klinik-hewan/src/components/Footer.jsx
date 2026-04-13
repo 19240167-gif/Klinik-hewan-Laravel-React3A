@@ -1,8 +1,10 @@
 function Footer() {
   return (
-    <footer className="bg-light text-center py-3 mt-5">
+    <footer className="app-footer text-center py-3">
       <div className="container">
-        <p className="mb-0">&copy; {new Date().getFullYear()} Klinik Hewan. All rights reserved.</p>
+        <p className="mb-0 small">
+          &copy; {new Date().getFullYear()} Klinik Hewan | Sistem Manajemen Klinik Hewan
+        </p>
       </div>
     </footer>
   )
